@@ -47,7 +47,7 @@ int saisieColonne(char g[], tjoueur j) {
     int col, ok;
     do {
         ok = 0;
-        printf("%s (%c), choisissez une colonne (1 a 7) : ", j.nom, j.symbole);
+        printf("Choisissez une colonne (1 a 7) : ", j.nom, j.symbole);
         scanf("%99s", mot);
         col = convertitColonne(mot);
         if (col == -1) {
@@ -78,7 +78,7 @@ int main() {
     tjoueur testeur = {"Testeur", 'X', 0};
     int tour, col, ligne;
 
-    printf("=== TEST ETAPE 2 : Saisie et gravite (8 coups) ===\n");
+    printf("Grille puissance 4\n");
     initialiseGrille(grille);
 
     for (tour = 0; tour < 8; tour++) {
