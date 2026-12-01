@@ -1,93 +1,80 @@
 #include <stdio.h>
 
-typedef struct joueur {
-    char nom[50];
-    char symbole;
-    int victoires;
-} tjoueur;
-
-void initialiseGrille(char g[]) {
-    int i;
-    for (i = 0; i < 42; i++) {
-        g[i] = ' ';
-    }
+void affichage_menu(void)
+{
+    printf("\n-------------------MENU-------------------\n");
+    printf("choisissez le numero de la colonne ( entre 1 et 7 ) pour rentrer votre jeton dans la colonne\n");
 }
 
-void afficheGrille(char g[]) {
-    int l, c;
-    printf("\n");
-    for (c = 0; c < 7; c++) {
-        printf("  %i ", c + 1);
-    }
-    printf("\n");
-    for (l = 0; l < 6; l++) {
-        for (c = 0; c < 7; c++) printf("+---");
-        printf("+\n");
-        for (c = 0; c < 7; c++) {
-            printf("| %c ", g[l * 7 + c]);
+void remplir_grille(char grille[6][7]) {
+    int i, j;
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 7; j++) {
+            grille[i][j] = '.';
         }
-        printf("|\n");
     }
-    for (c = 0; c < 7; c++) printf("+---");
-    printf("+\n\n");
 }
 
-int convertitColonne(char mot[]) {
-    if (mot[1] != '\0') {
-        return -1;
+void affiche_grille(char grille[6][7]) {
+    int i, j;
+    printf("\n");
+    for (i = 0; i < 6; i++) {
+        printf("|");
+        for (j = 0; j < 7; j++) {
+            printf(" %c |", grille[i][j]);
+        }
+        printf("\n");
     }
-    if (mot[0] >= '1' && mot[0] <= '7') {
-        return mot[0] - '1';
+    printf("  1   2   3   4   5   6   7\n");
+}
+
+int mettre_piece(char grille[6][7], int j, int com) {
+    int i;
+    for (i = 5; i >= 0; i--) {
+        if (grille[i][j] == '.') {
+            if (com % 2 == 0) {
+                grille[i][j] = 'X';
+            }
+            else {
+                grille[i][j] = 'O';
+            }
+            return 1;
+        }
     }
     return -1;
 }
 
-int saisieColonne(char g[], tjoueur j) {
-    char mot[100];
-    int col, ok;
+int main(void) {
+    char grille[6][7];
+    int choix, com = 0;
+    remplir_grille(grille);
+    affiche_grille(grille);
+
     do {
-        ok = 0;
-        printf("Choisissez une colonne (1 a 7) : ", j.nom, j.symbole);
-        scanf("%99s", mot);
-        col = convertitColonne(mot);
-        if (col == -1) {
-            printf("Erreur : tapez un seul chiffre compris entre 1 et 7.\n");
-        } else {
-            if (g[col] != ' ') {
-                printf("Erreur : la colonne %i est pleine.\n", col + 1);
-            } else {
-                ok = 1;
+        do {
+            if (com % 2 == 0) {
+                printf("Joueur 1, joue\n");
             }
+            else {
+                printf("Joueur 2, joue\n");
+            }
+            affichage_menu();
+            scanf("%d", &choix);
+            for (int x = 0; x < 25; x++) {
+                printf("\n");
+            }
+        } while ((choix < 1 || choix > 7) && choix != 0);
+
+        if (choix != 0) {
+            if (mettre_piece(grille, choix - 1, com) == -1) {
+                printf("Cette colonne est pleine\n");
+            } else {
+                com++;
+            }
+            affiche_grille(grille);
         }
-    } while (ok == 0);
-    return col;
-}
-
-int posePion(char g[], int col, char symbole) {
-    int ligne;
-    ligne = 5;
-    while (g[ligne * 7 + col] != ' ') {
-        ligne--;
-    }
-    g[ligne * 7 + col] = symbole;
-    return ligne;
-}
-
-int main() {
-    char grille[42];
-    tjoueur testeur = {"Testeur", 'X', 0};
-    int tour, col, ligne;
-
-    printf("Grille puissance 4\n");
-    initialiseGrille(grille);
-
-    for (tour = 0; tour < 8; tour++) {
-        afficheGrille(grille);
-        col = saisieColonne(grille, testeur);
-        ligne = posePion(grille, col, testeur.symbole);
-        printf("-> Pion pose ligne %i, colonne %i\n", ligne + 1, col + 1);
-    }
-    afficheGrille(grille);
+    } while (choix != 0);
 
     return 0;
 }
+
