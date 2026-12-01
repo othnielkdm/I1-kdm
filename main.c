@@ -52,10 +52,9 @@ int saisieColonne(char g[], tjoueur j) {
         col = convertitColonne(mot);
 
         if (col == -1) {
-            printf("Saisie invalide ! Entrez un chiffre entre 1 et 7.\n");
+            printf("Erreur : entrez un chiffre entre 1 et 7.\n");
         } else if (g[col] != ' ') {
-            // La case du haut (ligne 0) n'est pas vide : la colonne est pleine
-            printf("Cette colonne est pleine ! Choisissez-en une autre.\n");
+            printf("Erreur : cette colonne est deja pleine.\n");
         } else {
             ok = 1;
         }
