@@ -50,24 +50,43 @@ int saisieColonne(char g[], tjoueur j) {
         printf("%s (%c), choisissez une colonne (1 a 7) : ", j.nom, j.symbole);
         scanf("%99s", mot);
         col = convertitColonne(mot);
-
         if (col == -1) {
-            printf("Erreur : entrez un chiffre entre 1 et 7.\n");
-        } else if (g[col] != ' ') {
-            printf("Erreur : cette colonne est deja pleine.\n");
+            printf("Erreur : tapez un seul chiffre compris entre 1 et 7.\n");
         } else {
-            ok = 1;
+            if (g[col] != ' ') {
+                printf("Erreur : la colonne %i est pleine.\n", col + 1);
+            } else {
+                ok = 1;
+            }
         }
-    } while (!ok);
-
+    } while (ok == 0);
     return col;
+}
+
+int posePion(char g[], int col, char symbole) {
+    int ligne;
+    ligne = 5;
+    while (g[ligne * 7 + col] != ' ') {
+        ligne--;
+    }
+    g[ligne * 7 + col] = symbole;
+    return ligne;
 }
 
 int main() {
     char grille[42];
+    tjoueur testeur = {"Testeur", 'X', 0};
+    int tour, col, ligne;
 
-    printf("La grille puissance 4\n");
+    printf("=== TEST ETAPE 2 : Saisie et gravite (8 coups) ===\n");
     initialiseGrille(grille);
+
+    for (tour = 0; tour < 8; tour++) {
+        afficheGrille(grille);
+        col = saisieColonne(grille, testeur);
+        ligne = posePion(grille, col, testeur.symbole);
+        printf("-> Pion pose ligne %i, colonne %i\n", ligne + 1, col + 1);
+    }
     afficheGrille(grille);
 
     return 0;
